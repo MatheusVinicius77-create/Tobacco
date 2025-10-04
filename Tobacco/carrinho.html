@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Seu Carrinho - TOBACCO</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        h1.display-4 {
+            color: #000000 !important;
+        }
+
+        /* Os estilos do cabeçalho da página principal (home) */
+        header.bg-dark {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer.bg-dark {
+            background-color: #6e430c !important;
+        }
+
+        footer.bg-dark p {
+            color: r#ffffff !important;
+        }
+
+        header.bg-dark .text-white,
+        header.bg-dark .fw-bolder,
+        header.bg-dark .lead {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container px-4 px-lg-5">
+            <img class="LogoTOBACCO" src="./fotos/LogoTOBACCO.png" alt="Logo da TOBACCO" width="50" height="50">
+            <a class="navbar-brand ms-2" href="#!">TOBACCO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#!">Produtos em geral</a></li>
+                            <li>
+                                <hr class="dropdown-divider" />
+                            </li>
+                            <li><a class="dropdown-item" href="#!">produtos popular</a></li>
+                            <li><a class="dropdown-item" href="#!">New Arrivals</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <a class="btn btn-outline-dark" href="./">
+                    <i class="bi-cart-fill me-1"></i>
+                    Carrinho
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <img class="header-logo-bg" src="./fotos/LogoTOBACCO.png" alt="Logo de fundo TOBACCO">
+            <div class="text-center text-white header-content">
+                <style>
+                    p {
+                        font-family: Luminari, fantasy;
+                    }
+
+                    h1 {
+                        font-family: URW Chancery L, cursive;
+                    }
+                </style>
+                <h1 class="display-4 fw-bolder">Carrinho </h1>
+                <p class="lead fw-normal text-white-50 mb-0">Continue comprando!!!.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Imagem</th>
+                                    <th scope="col">Produto</th>
+                                    <th scope="col">Preço</th>
+                                    <th scope="col">Quantidade</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Itens do carrinho serão inseridos aqui via JS -->
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-end align-items-center mt-4">
+                        <h4 class="me-3" id="carrinhoTotal">Total: R$ 0,00</h4>
+                        <button id="checkoutBtn" class="btn btn-lg btn-success">Finalizar Compra</button>
+                    </div>
+                    <div class="text-center mt-5">
+                        <a class="btn btn-primary" href="index.html">Continuar Comprando</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; Your Website 2023</p>
+        </div>
+    </footer>
+    
+    <!-- Modal de pagamento para checkout -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">Finalizar Compra</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="checkoutInfo" class="mb-2"></div>
+                    <ul class="nav nav-tabs" id="checkoutTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="checkout-card-tab" data-bs-toggle="tab" data-bs-target="#checkout-card" type="button" role="tab" aria-controls="checkout-card" aria-selected="true">Cartão</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="checkout-pix-tab" data-bs-toggle="tab" data-bs-target="#checkout-pix" type="button" role="tab" aria-controls="checkout-pix" aria-selected="false">Pix</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content pt-3">
+                        <div class="tab-pane fade show active" id="checkout-card" role="tabpanel" aria-labelledby="checkout-card-tab">
+                            <div class="mb-3">
+                                <label for="checkoutCardNumber" class="form-label">Número do cartão</label>
+                                <input type="text" id="checkoutCardNumber" class="form-control" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label for="checkoutCardExpiry" class="form-label">Validade (MM/AA)</label>
+                                    <input type="text" id="checkoutCardExpiry" class="form-control" placeholder="MM/AA">
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label for="checkoutCardCvv" class="form-label">CVV</label>
+                                    <input type="password" id="checkoutCardCvv" class="form-control" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="checkout-pix" role="tabpanel" aria-labelledby="checkout-pix-tab">
+                            <div class="mb-3">
+                                <label for="checkoutPixKey" class="form-label">Chave Pix (e-mail/CPF/telefone)</label>
+                                <input type="text" id="checkoutPixKey" class="form-control" placeholder="seu@email.com">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="checkoutFeedback" class="text-danger mt-2" style="display:none;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" id="confirmCheckout" class="btn btn-primary">Confirmar pagamento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Exibe produtos do localStorage
+        function formatarPreco(preco) {
+            if (!preco) return 0;
+            return parseFloat(preco.replace(/[^0-9,\.]/g, '').replace(',', '.'));
+        }
+        function removerProdutoCarrinho(index) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho_produtos')) || [];
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinho_produtos', JSON.stringify(carrinho));
+            location.reload();
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            const carrinho = JSON.parse(localStorage.getItem('carrinho_produtos')) || [];
+            const tbody = document.querySelector('tbody');
+            let total = 0;
+            tbody.innerHTML = '';
+            carrinho.forEach(function (produto, idx) {
+                let preco = formatarPreco(produto.price);
+                let qtd = parseInt(produto.quantidade) || 1;
+                let subtotal = preco * qtd;
+                total += subtotal;
+                tbody.innerHTML += `
+                <tr>
+                    <td><img src="${produto.image}" alt="${produto.name}" style="width:60px; height:auto;"></td>
+                    <td>${produto.name}</td>
+                    <td>${produto.price}</td>
+                    <td>${qtd}</td>
+                    <td>R$ ${subtotal.toFixed(2).replace('.', ',')}</td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="removerProdutoCarrinho(${idx})">Remover</button></td>
+                </tr>`;
+            });
+            document.getElementById('carrinhoTotal').textContent = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+
+            // Checkout modal logic
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const checkoutModalEl = document.getElementById('checkoutModal');
+            const checkoutModal = new bootstrap.Modal(checkoutModalEl);
+
+            function calcCartTotal() {
+                return carrinho.reduce((s, p) => s + (parseFloat(formatarPreco(p.price)) * (parseInt(p.quantidade) || 1)), 0);
+            }
+
+            checkoutBtn.addEventListener('click', function () {
+                const totalValue = calcCartTotal();
+                if (totalValue <= 0) {
+                    alert('Seu carrinho está vazio.');
+                    return;
+                }
+                document.getElementById('checkoutInfo').innerHTML = `<strong>Resumo:</strong> ${carrinho.length} itens — Total: R$ ${totalValue.toFixed(2).replace('.', ',')}`;
+                document.getElementById('checkoutCardNumber').value = '';
+                document.getElementById('checkoutCardExpiry').value = '';
+                document.getElementById('checkoutCardCvv').value = '';
+                document.getElementById('checkoutPixKey').value = '';
+                document.getElementById('checkoutFeedback').style.display = 'none';
+                checkoutModal.show();
+            });
+
+            document.getElementById('confirmCheckout').addEventListener('click', function () {
+                const activeTab = document.querySelector('#checkoutTab .nav-link.active') ? document.querySelector('#checkoutTab .nav-link.active').id : document.querySelector('#checkoutTab .nav-link.active');
+                const feedback = document.getElementById('checkoutFeedback');
+                feedback.style.display = 'none';
+
+                const orders = JSON.parse(localStorage.getItem('tobacco_orders')) || [];
+                const newOrder = {
+                    id: 'PED' + Math.floor(Math.random() * 90000 + 10000),
+                    date: new Date().toISOString(),
+                    shippingDays: 3,
+                    status: 'pago',
+                    items: carrinho.map(p => ({ name: p.name, qty: parseInt(p.quantidade) || 1, price: parseFloat(formatarPreco(p.price)) })),
+                    total: calcCartTotal()
+                };
+
+                // Detectar método ativo pelo conteúdo visível do tab
+                const cardTabActive = document.getElementById('checkout-card').classList.contains('show');
+                if (cardTabActive) {
+                    const num = document.getElementById('checkoutCardNumber').value.replace(/\s+/g, '');
+                    const exp = document.getElementById('checkoutCardExpiry').value.trim();
+                    const cvv = document.getElementById('checkoutCardCvv').value.trim();
+                    if (!/^\d{13,19}$/.test(num) || !/^\d{2}\/\d{2}$/.test(exp) || !/^\d{3,4}$/.test(cvv)) {
+                        feedback.textContent = 'Dados do cartão inválidos. Verifique os campos.';
+                        feedback.style.display = 'block';
+                        return;
+                    }
+                    newOrder.payment = { method: 'cartao', summary: '**** **** **** ' + num.slice(-4) };
+                } else {
+                    const key = document.getElementById('checkoutPixKey').value.trim();
+                    if (!key || key.length < 4) {
+                        feedback.textContent = 'Chave Pix inválida.';
+                        feedback.style.display = 'block';
+                        return;
+                    }
+                    const masked = key.length > 6 ? key.slice(0, 3) + '...' + key.slice(-3) : key;
+                    newOrder.payment = { method: 'pix', summary: masked };
+                }
+
+                // salvar pedido e limpar carrinho
+                orders.unshift(newOrder);
+                localStorage.setItem('tobacco_orders', JSON.stringify(orders));
+                localStorage.removeItem('carrinho_produtos');
+                checkoutModal.hide();
+                // redirecionar para página de pedidos para visualizar
+                window.location.href = 'pedidos.html';
+            });
+        });
+    </script>
+</body>
+
+</html>

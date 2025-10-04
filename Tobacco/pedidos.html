@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Analisar Pedidos - TOBACCO" />
+    <meta name="author" content="" />
+    <title>Pedidos - TOBACCO</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        /* Cabeçalho / logo de fundo igual à home */
+        header.bg-dark {
+            position: relative;
+            overflow: hidden;
+            background-color: #44484c !important;
+        }
+
+        .header-logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* pequenas customizações para a página de pedidos */
+        .order-card {
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            padding: 16px;
+            background: #fff;
+            margin-bottom: 16px;
+        }
+
+        .eta-soon {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        .eta-late {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .orders-toolbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:12px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container px-4 px-lg-5">
+            <img class="LogoTOBACCO" src="./fotos/LogoTOBACCO.png" alt="Logo da TOBACCO" width="50" height="50">
+            <a class="navbar-brand ms-2" href="index.html">TOBACCO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="pedidos.html">Pedidos</a></li>
+                </ul>
+                <a class="btn btn-outline-dark" href="carrinho.html">
+                    <i class="bi-cart-fill me-1"></i>
+                    Carrinho
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <img class="header-logo-bg" src="./fotos/LogoTOBACCO.png" alt="Logo de fundo TOBACCO">
+            <div class="text-center text-white header-content">
+                <h1 class="display-4 fw-bolder">Análise de Pedidos</h1>
+                <p class="lead fw-normal text-white-50 mb-0">Lista de pedidos com prazo de entrega estimado</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="orders-toolbar">
+                <div>
+                    <label for="filterStatus" class="me-2">Filtrar por status:</label>
+                    <select id="filterStatus" class="form-select d-inline-block" style="width:180px;">
+                        <option value="all">Todos</option>
+                        <option value="pendente">Pendente</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregue">Entregue</option>
+                    </select>
+                </div>
+                <div>
+                    <button id="btnAddSample" class="btn btn-outline-primary">Adicionar pedido de exemplo</button>
+                </div>
+            </div>
+
+            <div id="ordersList">
+                <!-- Cards de pedidos serão inseridos aqui -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; TOBACCO 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Utilitários de data
+        function formatDate(d) {
+            const dt = new Date(d);
+            const day = String(dt.getDate()).padStart(2, '0');
+            const month = String(dt.getMonth() + 1).padStart(2, '0');
+            const year = dt.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        function addDays(dateStr, days) {
+            const dt = new Date(dateStr);
+            dt.setDate(dt.getDate() + days);
+            return dt;
+        }
+
+        function daysBetween(a, b) {
+            const diff = Math.ceil((new Date(b) - new Date(a)) / (1000 * 60 * 60 * 24));
+            return diff;
+        }
+
+        // Dados: carrega do localStorage ou cria exemplos
+        function getOrders() {
+            const raw = localStorage.getItem('tobacco_orders');
+            if (!raw) return [];
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOrders(list) {
+            localStorage.setItem('tobacco_orders', JSON.stringify(list));
+        }
+
+        function createSampleOrder() {
+            const now = new Date();
+            const shippingDays = Math.floor(Math.random() * 6) + 2; // 2-7 dias
+            return {
+                id: 'PED' + Math.floor(Math.random() * 90000 + 10000),
+                date: now.toISOString(),
+                shippingDays: shippingDays,
+                status: 'pendente',
+                items: [
+                    { name: 'Piteira', qty: 2, price: 5.0 },
+                    { name: 'Seda', qty: 1, price: 8.0 }
+                ]
+            };
+        }
+
+        function calcTotal(order) {
+            return order.items.reduce((s, it) => s + (it.qty * it.price), 0);
+        }
+
+        function renderOrders(filter = 'all') {
+            const list = getOrders();
+            const container = document.getElementById('ordersList');
+            container.innerHTML = '';
+
+            const filtered = list.filter(o => filter === 'all' ? true : o.status === filter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-muted">Nenhum pedido encontrado.</p>';
+                return;
+            }
+
+            filtered.forEach(order => {
+                const deliveryDate = addDays(order.date, order.shippingDays);
+                const daysLeft = daysBetween(new Date(), deliveryDate);
+                const total = calcTotal(order).toFixed(2).replace('.', ',');
+
+                const card = document.createElement('div');
+                card.className = 'order-card';
+                card.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5>Pedido ${order.id}</h5>
+                            <div class="text-muted">Data do pedido: ${formatDate(order.date)}</div>
+                        </div>
+                        <div class="text-end">
+                            <div>Status: <strong>${order.status}</strong></div>
+                            <div>Total: R$ ${total}</div>
+                        </div>
+                    </div>
+                    <hr />
+                    <div>
+                        <ul class="list-unstyled mb-2">
+                            ${order.items.map(it => `<li>${it.qty}x ${it.name} — R$ ${it.price.toFixed(2).replace('.', ',')}</li>`).join('')}
+                        </ul>
+                        <div>Prazo de entrega estimado: <span class="${daysLeft < 0 ? 'eta-late' : 'eta-soon'}">${formatDate(deliveryDate)} (${daysLeft < 0 ? 'atrasado' : daysLeft + ' dias'})</span></div>
+                    </div>
+                    <div class="mt-3 d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-success" data-action="mark-shipped">Marcar como enviado</button>
+                        <button class="btn btn-sm btn-outline-secondary" data-action="mark-delivered">Marcar como entregue</button>
+                        <button class="btn btn-sm btn-outline-danger" data-action="remove">Remover</button>
+                    </div>
+                `;
+
+                // Handlers
+                card.querySelectorAll('button').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const action = this.getAttribute('data-action');
+                        handleOrderAction(order.id, action);
+                    });
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function handleOrderAction(id, action) {
+            const orders = getOrders();
+            const idx = orders.findIndex(o => o.id === id);
+            if (idx === -1) return;
+            if (action === 'mark-shipped') orders[idx].status = 'enviado';
+            if (action === 'mark-delivered') orders[idx].status = 'entregue';
+            if (action === 'remove') orders.splice(idx, 1);
+            saveOrders(orders);
+            renderOrders(document.getElementById('filterStatus').value);
+        }
+
+        // Wire events
+        document.addEventListener('DOMContentLoaded', function () {
+            // criar exemplo se não existirem pedidos
+            if (getOrders().length === 0) {
+                const example = [createSampleOrder(), createSampleOrder()];
+                saveOrders(example);
+            }
+
+            renderOrders();
+
+            document.getElementById('filterStatus').addEventListener('change', function () {
+                renderOrders(this.value);
+            });
+
+            document.getElementById('btnAddSample').addEventListener('click', function () {
+                const orders = getOrders();
+                orders.unshift(createSampleOrder());
+                saveOrders(orders);
+                renderOrders(document.getElementById('filterStatus').value);
+            });
+        });
+    </script>
+</body>
+
+</html>
