@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Página de login - TOBACCO" />
+    <meta name="author" content="" />
+    <title>Login - TOBACCO</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="css/styles.css" rel="stylesheet" />
+    <style>
+        /* Estilos do cabeçalho iguais aos do index.html */
+        header.bg-dark {
+            position: relative;
+            overflow: hidden;
+            background-color: #44484c !important;
+        }
+
+        .header-logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: auto;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Wrapper que centraliza o login horizontal e verticalmente */
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 280px);
+            padding: 24px 0;
+        }
+
+        .login-card {
+            max-width: 420px;
+            margin: 0;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-small {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 576px) {
+            .login-card {
+                padding: 18px;
+            }
+            .login-wrapper {
+                min-height: 220px;
+            }
+            .header-logo-bg {
+                opacity: 0.2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container px-4 px-lg-5">
+            <img class="LogoTOBACCO" src="./fotos/LogoTOBACCO.png" alt="Logo da TOBACCO" width="50" height="50">
+            <a class="navbar-brand ms-2" href="index.html">TOBACCO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                </ul>
+                <a class="btn btn-outline-dark" href="carrinho.html">
+                    <i class="bi-cart-fill me-1"></i>
+                    Carrinho
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-dark py-5">
+        <div class="container px-4 px-lg-5 my-5">
+            <img class="header-logo-bg" src="./fotos/LogoTOBACCO.png" alt="Logo de fundo TOBACCO">
+            <div class="text-center text-white header-content">
+                <style>
+                    p {
+                        font-family: Luminari, fantasy;
+                    }
+
+                    h1 {
+                        font-family: URW Chancery L, cursive;
+                    }
+                </style>
+                <h1 class="display-4 fw-bolder">Tobacco </h1>
+                <p class="lead fw-normal text-white-50 mb-0">Sinta a sua brisa.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container px-4 px-lg-5">
+            <div class="login-wrapper">
+                <div class="login-card">
+                <div class="login-header">
+                    <img src="./fotos/LogoTOBACCO.png" alt="Logo" class="logo-small">
+                    <h4>Bem-vindo ao mundo TOBACCO, onde a brisa toma conta!</h4>
+                    <p class="text-muted mb-0">Informe seu e-mail e senha para entrar</p>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="email" placeholder="seu@exemplo.com" required>
+                        <div class="invalid-feedback">Por favor insira um e-mail válido.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="password" placeholder="Senha" required minlength="4">
+                        <div class="invalid-feedback">A senha deve ter ao menos 4 caracteres.</div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember">
+                        <label class="form-check-label" for="remember">Lembrar-me</label>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-dark">Entrar</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="index.html">Voltar para a loja</a> • <a href="#">Esqueceu a senha?</a>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Jotta Productions 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Se o usuário já estiver logado, redireciona imediatamente para a home
+        document.addEventListener('DOMContentLoaded', function () {
+            const usuario = localStorage.getItem('tobacco_user');
+            if (usuario) {
+                // Opcional: você pode verificar/mostrar uma mensagem rápida antes do redirect
+                window.location.href = 'index.html';
+                return;
+            }
+        });
+
+        // Validação simples do formulário de login (cliente)
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            let valid = true;
+
+            if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                email.classList.add('is-invalid');
+                valid = false;
+            } else {
+                email.classList.remove('is-invalid');
+            }
+
+            if (!password.value || password.value.length < 4) {
+                password.classList.add('is-invalid');
+                valid = false;
+            } else {
+                password.classList.remove('is-invalid');
+            }
+
+            if (!valid) return;
+
+            // Simula login bem-sucedido (sem backend)
+            localStorage.setItem('tobacco_user', JSON.stringify({ email: email.value }));
+            // Redireciona imediatamente para a home
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>
